@@ -1,33 +1,25 @@
-# Nova Store
+# EB Sales Center
 
-A simple, responsive online store demo built with HTML, CSS, and vanilla JavaScript.
+A bilingual, responsive storefront foundation for the EB Sales Center online shopping project.
 
-## Features
+## Current implementation
+- Responsive storefront for mobile and desktop browsers
+- English / Dari language switch with LTR and RTL layout
+- Product search, category filtering and sample product catalogue
+- Interactive shopping bag preview
+- Admin workspace preview for sample products
 
-- Product listing with sample images and prices
-- Product search
-- Shopping cart with quantity controls and total calculation
-- Demo sign-in screen
-- Admin dashboard to add and delete products
-- Browser localStorage persistence
-- Responsive layout for mobile and desktop
+## Important: current project status
+This commit replaces the previous simple-store page. The visible website is currently a **frontend prototype**. The product list and cart are demo data in browser memory; there is no live customer database, secure customer login, live order processing, stock synchronization, shipping integration or payment gateway yet. The Admin workspace is a preview and is not protected by real administrator authentication. Do not enter real customer or payment details.
 
-## Run locally
+## Production architecture (next implementation phase)
+- Mobile application: Flutter for Android and iOS
+- Admin dashboard: secure web application with role-based access
+- Backend and database: Supabase / PostgreSQL
+- Authentication: Supabase Auth with administrator roles
+- Payments: a supported payment provider for the operating country, with server-side payment verification
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern web browser.
+Never store card PINs, banking passwords or full card credentials in this project. Payment confirmation and inventory updates must happen on a trusted server, not in browser JavaScript.
 
-No package installation or build step is required.
-
-## Demo administrator
-
-- Email: `admin@novastore.com`
-- Password: `admin123`
-
-Any other email with a password of at least four characters creates a demo customer session.
-
-## Important security note
-
-This is a frontend learning project, not a production-ready e-commerce system. Authentication and admin checks happen in browser JavaScript and can be bypassed. Data is stored in localStorage and is not shared between devices. Do not use real passwords or sensitive information.
-
-A production store needs a secure backend, database, server-side authentication and authorization, input validation, and a trusted payment provider.
+## Publish preview
+GitHub Pages can host the current root index.html from the main branch. GitHub Pages does not compile Flutter mobile applications.
