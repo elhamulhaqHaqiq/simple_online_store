@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova Store - a simple online shopping demo">
+  <title>Nova Store | Online Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="store">Nova<span>Store</span></a>
+    <nav>
+      <button class="nav-link active" data-view="store">Shop</button>
+      <button class="nav-link" data-view="admin">Admin</button>
+      <button class="nav-link" data-view="login" id="accountLink">Login</button>
+      <button class="cart-button" id="cartToggle">Cart <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="storeView" class="view">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">EVERYDAY FINDS, MADE SIMPLE</p>
+          <h1>Find something<br><span>you’ll love.</span></h1>
+          <p>Discover useful products at simple, clear prices.</p>
+          <a class="primary-btn" href="#products">Explore products</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">✦</div>
+      </section>
+      <section class="products-section" id="products">
+        <div class="section-heading">
+          <div><p class="eyebrow">OUR COLLECTION</p><h2>Featured products</h2></div>
+          <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+    </section>
+
+    <section id="loginView" class="view hidden">
+      <div class="auth-card">
+        <p class="eyebrow">WELCOME BACK</p><h2>Sign in</h2>
+        <p class="muted">Use the demo administrator account or any email for a customer session.</p>
+        <form id="loginForm">
+          <label>Email address<input id="loginEmail" type="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="loginPassword" type="password" required minlength="4" placeholder="At least 4 characters"></label>
+          <button class="primary-btn full" type="submit">Sign in</button>
+          <p id="loginMessage" class="form-message" role="status"></p>
+        </form>
+        <p class="hint">Demo admin: admin@novastore.com / admin123</p>
+      </div>
+    </section>
+
+    <section id="adminView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">STORE CONTROL</p><h2>Admin dashboard</h2></div><button id="logoutBtn" class="secondary-btn">Log out</button></div>
+      <div id="adminGate" class="auth-card">
+        <h3>Administrator access</h3><p class="muted">Sign in with the demo administrator account to manage products.</p>
+        <button class="primary-btn" id="adminLoginBtn">Go to login</button>
+      </div>
+      <div id="adminPanel" class="admin-panel hidden">
+        <form id="productForm" class="admin-form">
+          <h3>Add a product</h3>
+          <label>Product name<input id="newName" required maxlength="60" placeholder="Product name"></label>
+          <label>Price (USD)<input id="newPrice" type="number" min="0.01" step="0.01" required placeholder="25.00"></label>
+          <label>Image URL<input id="newImage" type="url" placeholder="https://example.com/image.jpg"></label>
+          <button class="primary-btn" type="submit">Add product</button>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Action</th></tr></thead><tbody id="adminProductRows"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cartBackdrop" class="backdrop hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-heading"><h2>Your cart</h2><button id="cartClose" class="icon-btn" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer"><div class="total-line"><span>Total</span><strong id="cartTotal">$0.00</strong></div><button id="checkoutBtn" class="primary-btn full">Continue to checkout</button><p class="hint">Demo only — no payment is processed.</p></div>
+  </aside>
+  <footer><span>© <span id="year"></span> Nova Store</span><span>Simple shopping, made easy.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
